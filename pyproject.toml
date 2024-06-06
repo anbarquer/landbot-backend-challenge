@@ -1,0 +1,47 @@
+[tool.poetry]
+name = "landbot-backend-challenge"
+version = "0.0.0"
+description = "Landbot backend challenge"
+authors = ["Antonio Diego Barquero Cuadrado <anbarquer@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "0.104.1"
+pydantic = {extras = ["email"], version = "1.10.13"}
+celery = {extras = ["redis"], version = "5.3.6"}
+uvicorn = "0.24.0.post1"
+flower = "2.0.1"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest-asyncio = "0.23.2"
+pytest-cov = "4.1.0"
+coverage = "7.3.2"
+pytest = "7.4.3"
+flake8 = "6.1.0"
+httpx = "0.25.2"
+bump2version = "1.0.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+addopts = "-p no:warnings"
+
+[tool.coverage.report]
+fail_under = 70
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self\\.debug",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+omit = [
+        "*tests*",
+        "*__init__*",
+]
