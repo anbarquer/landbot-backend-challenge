@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: landbot-backend-challenge-config
+  namespace: dev
+data:
+  REDIS_HOST: ""
+  REDIS_PORT: "6379"
+  BACKEND_DB: "1"
+  BROKER_DB: "1"
+  MAX_RETRIES: "5"
+  TASKS: '["app.task.webhook.task_send_webhook"]'
+  CHANNEL_EMAIL_SUBJECT: "Landbot backend challenge"
+  CHANNEL_EMAIL_FROM: "landbotbackend@landbot.io"
+  CHANNEL_EMAIL_TO: "landbotbackendreceiver@landbot.io"
+  CHANNEL_EMAIL_SERVER: "localhost"
+  CHANNEL_EMAIL_PORT: "587"

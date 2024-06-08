@@ -10,4 +10,6 @@ router = APIRouter()
 
 @router.get(path=settings.HEALTH_CHECK_ENDPOINT)
 async def health_check() -> Response:
-    return Response(status_code=status.HTTP_200_OK)
+    return Response(
+        status_code=status.HTTP_200_OK,
+    )

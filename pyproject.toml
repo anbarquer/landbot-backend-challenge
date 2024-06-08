@@ -12,6 +12,8 @@ pydantic = {extras = ["email"], version = "1.10.13"}
 celery = {extras = ["redis"], version = "5.3.6"}
 uvicorn = "0.24.0.post1"
 flower = "2.0.1"
+typer = "0.9.0"
+slack-sdk = "^3.27.2"
 
 
 [tool.poetry.group.dev.dependencies]

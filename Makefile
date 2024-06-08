@@ -1,4 +1,4 @@
-.PHONY: clean clean-test clean-pyc clean-build help lint coverage requirements requirements-dev docker-build docker-run run load-challenge-data
+.PHONY: clean clean-test clean-pyc clean-build help lint coverage requirements requirements-dev docker-build docker-run run
 .DEFAULT_GOAL := help
 
 define BROWSER_PYSCRIPT
@@ -29,7 +29,7 @@ PYTHON=python
 DOCKER_COMPOSE := docker compose
 DOCKER := docker
 SHELL := /bin/bash
-PROJECT_NAME := nuclia-code-testing
+PROJECT_NAME := landbot-backend-challenge
 
 help:
 	@$(PYTHON) -c "$$PRINT_HELP_PYSCRIPT" < $(MAKEFILE_LIST)

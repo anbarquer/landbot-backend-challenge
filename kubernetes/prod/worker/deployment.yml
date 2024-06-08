@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: landbot-backend-challenge-worker-deployment
+  namespace: prod
+spec:
+  selector:
+    matchLabels:
+      app: landbot-backend-challenge-worker
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: landbot-backend-challenge-worker
+    spec:
+      containers:
+        - name: landbot-backend-challenge
+          image: "landbot-backend-challenge:0.0.0"
+          command: [ "celery" ]
+          args: [ "-A", "app.core.extension:queue", "worker", "--loglevel", "DEBUG"]
+          imagePullPolicy: Always
+          env:
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: PROJECT_NAME
+              value: "landbot-backend-challenge-worker"
+            - name: API_PREFIX
+              value: "/api/v1"
+            - name: API_PORT
+              value: "5000"
+            - name: OPENAPI_URL
+              value: ""
+            - name: BACKEND_CORS_ORIGINS
+              value: '["*"]'
+          envFrom:
+            - secretRef:
+                name: landbot-backend-challenge-secret
+            - configMapRef:
+                name: landbot-backend-challenge-config
+
