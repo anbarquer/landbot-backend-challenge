@@ -16,8 +16,8 @@ class WebhookRequest(BaseModel):
     topic: WebhookTopicEnum
     # We're assuming that the webhook messages are plain text strings between 10 and 255 chars
     description: str = Field(
-        max_length=255,
-        min_length=10,
+        max_length=settings.DESCRIPTION_MAX_LEN,
+        min_length=settings.DESCRIPTION_MIN_LEN,
     )
 
     class Config:

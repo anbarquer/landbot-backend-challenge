@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: list[Union[AnyHttpUrl | str]] = literal_eval(os.environ.get('BACKEND_CORS_ORIGINS', '["*"]'))
     HEALTH_CHECK_ENDPOINT: str = os.environ.get('HEALTH_CHECK_ENDPOINT', '/health-check/')
 
+    # Validation
+    DESCRIPTION_MAX_LEN: int = int(os.environ.get('DESCRIPTION_MAX_LEN', '255'))
+    DESCRIPTION_MIN_LEN: int = int(os.environ.get('DESCRIPTION_MIN_LEN', '10'))
+
     # Topics
     SALES_TOPIC_LITERAL: str = os.environ.get('SALES_TOPIC_LITERAL', 'Sales')
     PRICING_TOPIC_LITERAL: str = os.environ.get('PRICING_TOPIC_LITERAL', 'Pricing')

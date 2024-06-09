@@ -15,3 +15,5 @@ data:
   CHANNEL_EMAIL_TO: "landbotbackendreceiver@landbot.io"
   CHANNEL_EMAIL_SERVER: "localhost"
   CHANNEL_EMAIL_PORT: "587"
+  DESCRIPTION_MAX_LEN: "255"
+  DESCRIPTION_MIN_LEN: "10"

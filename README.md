@@ -291,7 +291,7 @@ This app is intended to be deployed in a Kubernetes cluster, but in order to do 
 
 * Use a managed Redis instance: If you deploy your databases in your cluster, you have to configure all the volume-related Kubernetes objects like volumes, persistent volume claims, backup cron jobs... If you have any problems with your cluster, you can lose data and will use node resources. So, the best practice is to purchase a Redis cluster from your cloud provider, like ElastiCache in AWS.
   * Configure the related resources for this database like RDS/S3 in AWS.
-* Services: Separate each part into different Dockerfiles. This project deploys all the services (REST API, worker, and monitor) with the same image, but that is not efficient due to heavyweight dependencies like torch. Once you have your Dockerfiles separated, you can:
+* Services: Separate each part into different Dockerfiles. This project deploys all the services (REST API, worker, and monitor) with the same image, but that is not efficient. Once you have your Dockerfiles separated, you can:
   * Use different resources for the worker and the REST API with their own Kubernetes services and related objects.
   * Create rules at the load balancer level (or put them behind a proxy like Nginx) that forward the requests to the correct services. In this case, just use the worker service to index documents and the REST API one for the others.
   * If you have your worker/REST services separated, you can scale them using different approaches. I think scaling task-wise with KEDA for the workers and using plain resource autoscaler for the REST API is the best approach because every service will need different scaling solutions.
