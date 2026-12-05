@@ -26,10 +26,10 @@ class Settings(BaseSettings):
 
     # Channels
     CHANNEL_EMAIL_SUBJECT: str = os.environ.get('CHANNEL_EMAIL_SUBJECT', 'Landbot backend challenge')
-    CHANNEL_EMAIL_FROM: str = os.environ.get('CHANNEL_EMAIL_FROM', 'landbotbackend@landbot.io')
-    CHANNEL_EMAIL_TO: str = os.environ.get('CHANNEL_EMAIL_TO', 'landbotbackendreceiver@landbot.io')
+    CHANNEL_EMAIL_FROM: str = os.environ.get('CHANNEL_EMAIL_FROM', '')
+    CHANNEL_EMAIL_TO: str = os.environ.get('CHANNEL_EMAIL_TO', '')
     CHANNEL_EMAIL_SERVER: str = os.environ.get('CHANNEL_EMAIL_SERVER', 'localhost')
-    CHANNEL_EMAIL_PASSWORD: str = os.environ.get('CHANNEL_EMAIL_PASSWORD', '3meilp4$$')
+    CHANNEL_EMAIL_PASSWORD: str = os.environ.get('CHANNEL_EMAIL_PASSWORD', '')
     CHANNEL_EMAIL_PORT: int = int(os.environ.get('CHANNEL_EMAIL_PORT', '587'))
 
     CHANNEL_SLACK_TOKEN: str = os.environ.get('CHANNEL_SLACK_TOKEN', 'landbot-backend-channel')
